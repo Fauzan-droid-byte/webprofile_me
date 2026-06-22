@@ -1,0 +1,389 @@
+/* ============================================================
+   1. CSS VARIABLES (Custom Properties)
+   ============================================================
+   :root = elemen paling atas di HTML (induk dari semuanya).
+   Variabel yang didefinisikan di sini bisa dipakai di SELURUH file
+   pakai var(--nama-variabel). 
+   Keuntungan: ganti 1 warna di sini, otomatis berubah di semua tempat
+   yang pakai warna itu. Nggak perlu cari-cari satu-satu.
+*/
+:root {
+  /* Warna */
+  --color-bg: #11151C;          /* background utama, navy gelap */
+  --color-bg-soft: #161B24;     /* background sedikit lebih terang, buat card */
+  --color-text: #F2EFE9;        /* teks utama, putih hangat */
+  --color-text-muted: #9CA3AF;  /* teks sekunder/deskripsi, abu-abu */
+  --color-accent: #E8A33D;      /* amber, warna aksen utama (judul, tombol) */
+  --color-accent-soft: #5FA8A0; /* teal, aksen sekunder (tag, link) */
+  --color-border: #2A3140;      /* warna garis pembatas */
+
+  /* Tipografi */
+  --font-mono: 'JetBrains Mono', monospace;  /* buat judul & elemen "kode" */
+  --font-sans: 'Inter', sans-serif;          /* buat body teks, biar gampang dibaca */
+
+  /* Spacing (jarak), biar konsisten di semua section */
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Lebar maksimal konten, biar di layar lebar nggak terlalu melebar */
+  --max-width: 880px;
+}
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================
+   Tiap browser punya default style berbeda (margin, padding, dll).
+   Bagian ini nyamain semuanya jadi titik awal yang bersih.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* box-sizing: border-box = saat kita kasih width/padding/border,
+     ukurannya nggak bakal "membengkak" melebihi width yang kita set.
+     Ini bikin perhitungan layout JAUH lebih predictable. */
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Ini yang bikin klik navbar tadi scroll-nya halus, bukan loncat tiba-tiba */
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  /* line-height 1.6 = jarak antar baris teks, biar nggak sumpek dibaca */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  /* inherit = warna link ikut warna teks induknya, bukan biru default browser */
+}
+
+ul {
+  list-style: none;
+  /* hilangkan bullet point default dari <ul> */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================================
+   3. NAVBAR
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* sticky = navbar nempel di atas layar pas kita scroll ke bawah */
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-lg);
+
+  background-color: rgba(17, 21, 28, 0.85);
+  backdrop-filter: blur(8px);
+  /* blur di belakang navbar, efek "frosted glass" yang halus */
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__logo {
+  font-family: var(--font-mono);
+  color: var(--color-accent-soft);
+  font-size: 0.9rem;
+}
+
+.navbar__tabs {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.tab {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  /* transition = perubahan warna jadi animasi halus 0.2 detik, bukan instan */
+}
+
+.tab:hover {
+  color: var(--color-accent);
+  background-color: var(--color-bg-soft);
+}
+
+/* ============================================================
+   4. LAYOUT UMUM SECTION
+   ============================================================ */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  /* margin 0 auto = elemen ini diposisikan center secara horizontal */
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.section__eyebrow,
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  color: var(--color-accent-soft);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-sm);
+}
+
+.section__title {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+/* ============================================================
+   5. HERO (ABOUT)
+   ============================================================ */
+.hero {
+  min-height: 80vh;
+  /* 80vh = 80% tinggi layar. Bikin hero terasa "penuh" tanpa makan 100% */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero__title {
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  /* clamp(min, preferred, max) = ukuran font otomatis menyesuaikan
+     lebar layar, tanpa perlu nulis media query terpisah untuk ini */
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--space-sm);
+}
+
+.highlight {
+  color: var(--color-accent);
+}
+
+.accent {
+  color: var(--color-accent-soft);
+}
+
+.hero__subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  max-width: 540px;
+  margin-bottom: var(--space-md);
+}
+
+.hero__cta {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  /* tombol naik sedikit saat di-hover, kasih kesan "hidup" */
+}
+
+.btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 600;
+}
+
+.btn--ghost {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+/* ============================================================
+   6. SKILLS
+   ============================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-sm);
+  /* 
+    auto-fit + minmax(180px, 1fr) = kolom otomatis menyesuaikan jumlah
+    sesuai lebar layar. Di HP jadi 1-2 kolom, di laptop bisa 4 kolom,
+    TANPA kita nulis media query manual untuk ini.
+  */
+}
+
+.skill-card {
+  background-color: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: border-color 0.2s ease;
+}
+
+.skill-card:hover {
+  border-color: var(--color-accent-soft);
+}
+
+.skill-card__name {
+  font-weight: 600;
+}
+
+.skill-card__level {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-accent-soft);
+}
+
+/* ============================================================
+   7. PROJECTS
+   ============================================================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+.project-card {
+  background-color: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+}
+
+.project-card__title {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.project-card__desc {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: var(--space-sm);
+  flex-grow: 1;
+  /* flex-grow: 1 = elemen ini "mendorong" elemen setelahnya (tombol link)
+     supaya selalu rata di bawah, walau panjang deskripsi beda-beda */
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: var(--space-sm);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background-color: rgba(95, 168, 160, 0.15);
+  color: var(--color-accent-soft);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+.project-card__link {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.project-card__link:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   8. CONTACT
+   ============================================================ */
+.contact__desc {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+  max-width: 480px;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.contact-link {
+  font-family: var(--font-mono);
+  border: 1px solid var(--color-border);
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ============================================================
+   9. FOOTER
+   ============================================================ */
+.footer {
+  text-align: center;
+  padding: var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ============================================================
+   10. RESPONSIVE (Mobile)
+   ============================================================
+   Media query: aturan CSS ini HANYA berlaku kalau lebar layar
+   maksimal 640px (HP). Di luar itu, abaikan aturan ini.
+*/
+@media (max-width: 640px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: var(--space-sm);
+  }
+
+  .navbar__tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .section {
+    padding: var(--space-lg) var(--space-sm);
+  }
+
+  .hero__cta {
+    flex-direction: column;
+  }
+
+  .btn {
+    text-align: center;
+  }
+}

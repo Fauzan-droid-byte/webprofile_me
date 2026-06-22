@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fauzan — Portfolio</title>
+  <meta name="description" content="Portfolio pribadi mahasiswa D3 Teknologi Informasi yang tertarik pada teknologi dan AI.">
+  <!-- Deskripsi singkat, dipakai Google saat menampilkan hasil pencarian -->
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- ============ NAVIGASI (tema "file tab" code editor) ============ -->
+  <header class="navbar">
+    <div class="navbar__logo">~/portfolio</div>
+    <!-- nav = elemen semantik khusus untuk navigasi -->
+    <nav class="navbar__tabs">
+      <a href="#about" class="tab">about.js</a>
+      <a href="#skills" class="tab">skills.json</a>
+      <a href="#projects" class="tab">projects.md</a>
+      <a href="#contact" class="tab">contact.sh</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- main = pembungkus konten UTAMA halaman (cuma boleh ada 1 per halaman) -->
+
+    <!-- ============ SECTION 1: ABOUT / HERO ============ -->
+    <section id="about" class="section hero">
+      <!-- 
+        id="about" PENTING: ini target dari link <a href="#about"> di navbar.
+        Saat diklik, browser otomatis scroll ke elemen dengan id ini.
+      -->
+      <p class="hero__eyebrow">// about.js</p>
+      <h1 class="hero__title">
+        Halo, saya <span class="highlight">Fauzan</span>
+      </h1>
+      <p class="hero__subtitle">
+        Mahasiswa D3 Teknologi Informasi, angkatan 2025.<br>
+        Sedang belajar membangun sesuatu yang nyata dengan kode — 
+        tertarik pada dunia <span class="accent">teknologi & AI</span>.
+      </p>
+      <div class="hero__cta">
+        <a href="#projects" class="btn btn--primary">Lihat Project</a>
+        <a href="#contact" class="btn btn--ghost">Hubungi Saya</a>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: SKILLS ============ -->
+    <section id="skills" class="section">
+      <p class="section__eyebrow">// skills.json</p>
+      <h2 class="section__title">Yang Sedang Saya Pelajari</h2>
+
+      <!-- 
+        <ul> = unordered list, cocok untuk kumpulan item tanpa urutan wajib.
+        Tiap skill = satu <li> (list item)
+      -->
+      <ul class="skills-grid">
+        <li class="skill-card">
+          <span class="skill-card__name">HTML & CSS</span>
+          <span class="skill-card__level">Dasar</span>
+        </li>
+        <li class="skill-card">
+          <span class="skill-card__name">JavaScript</span>
+          <span class="skill-card__level">Pemula</span>
+        </li>
+        <li class="skill-card">
+          <span class="skill-card__name">Python</span>
+          <span class="skill-card__level">Pemula</span>
+        </li>
+        <li class="skill-card">
+          <span class="skill-card__name">Git & GitHub</span>
+          <span class="skill-card__level">Belajar</span>
+        </li>
+        <!-- Tambah/ubah skill kamu di sini, tinggal copy 1 blok <li> ini -->
+      </ul>
+    </section>
+
+    <!-- ============ SECTION 3: PROJECTS ============ -->
+    <section id="projects" class="section">
+      <p class="section__eyebrow">// projects.md</p>
+      <h2 class="section__title">Project Saya</h2>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <!-- 
+            <article> = konten yang berdiri sendiri (bisa dipisah dan tetap masuk akal).
+            Cocok untuk card project, blog post, dll.
+          -->
+          <h3 class="project-card__title">Nama Project 1</h3>
+          <p class="project-card__desc">
+            Deskripsi singkat tentang project ini: masalah apa yang diselesaikan,
+            dan apa yang kamu pelajari dari situ.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+          <a href="#" class="project-card__link">Lihat Detail →</a>
+        </article>
+
+        <article class="project-card">
+          <h3 class="project-card__title">Nama Project 2</h3>
+          <p class="project-card__desc">
+            Ganti dengan project kamu sendiri nanti. Bisa tugas kuliah,
+            project belajar mandiri, atau eksperimen kecil-kecilan.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag">Python</span>
+          </div>
+          <a href="#" class="project-card__link">Lihat Detail →</a>
+        </article>
+
+        <article class="project-card">
+          <h3 class="project-card__title">Website Portfolio Ini</h3>
+          <p class="project-card__desc">
+            Website yang sedang kamu lihat sekarang! Dibangun dari nol
+            pakai HTML, CSS, dan JavaScript murni.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <a href="https://github.com/" class="project-card__link" target="_blank" rel="noopener">Lihat Kode →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4: CONTACT ============ -->
+    <section id="contact" class="section">
+      <p class="section__eyebrow">// contact.sh</p>
+      <h2 class="section__title">Mari Terhubung</h2>
+      <p class="contact__desc">
+        Terbuka untuk diskusi, kolaborasi project, atau sekadar ngobrol soal teknologi.
+      </p>
+      <div class="contact__links">
+        <a href="mailto:fauzantok076@gmail.com" class="contact-link">Email</a>
+        <a href="https://www.instagram.com/faoozann/?__pwa=1" target="_blank" rel="noopener" class="contact-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/fauzan-79851528b/" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
+        <a href="https://www.instagram.com/faoozann/?__pwa=1" target="_blank" rel="noopener" class="contact-link">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Fauzan. Dibangun dengan HTML, CSS & JavaScript.</p>
+  </footer>
+
+  <!-- 
+    Script diletakkan di akhir <body>, bukan di <head>.
+    Alasannya: browser akan baca & render HTML dulu, baru jalankan JS.
+    Kalau script ditaruh di atas, JS bisa error karena elemen HTML belum ada saat dibaca.
+  -->
+  <script src="js/script.js"></script>
+</body>
+</html>
